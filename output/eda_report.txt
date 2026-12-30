@@ -1,0 +1,19 @@
+EXPLORATORY DATA ANALYSIS REPORT
+Total Customers: 200
+Male Customers: 88
+Female Customers: 112
+Average Age: 38.85
+Average Income: 60.56
+Average Spending Score: 50.2
+
+CORRELATION ANALYSIS
+Age vs Income: -0.012398042736060119
+Age vs Spending: -0.3272268460390902
+Income vs Spending: 0.00990284809403761
+
+IMPORTANT FINDINGS
+1. Age has a weak negative relationship with spending score.
+2. Annual income has almost no linear relationship with spending score.
+3. Age and annual income have almost no linear relationship.
+4. The dataset contains more female customers than male customers.
+5. Customer spending behaviour cannot be explained by income alone.
