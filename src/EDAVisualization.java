@@ -1,3 +1,4 @@
+
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
@@ -13,7 +14,6 @@ public class EDAVisualization {
 
             int male = 0;
             int female = 0;
-
             int[] ageGroups = new int[6];
 
             List<Integer> income = new ArrayList<>();
@@ -53,7 +53,8 @@ public class EDAVisualization {
                     "gender_distribution.svg");
 
             createBarChart("Customer Age Distribution",
-                    new String[]{"<=20", "21-30", "31-40", "41-50", "51-60", ">60"},
+                    new String[]{"<=20", "21-30", "31-40",
+                            "41-50", "51-60", ">60"},
                     ageGroups,
                     "age_distribution.svg");
 
@@ -61,28 +62,34 @@ public class EDAVisualization {
                     "income_spending_scatter.svg");
 
             System.out.println("Visualizations created successfully!");
-            System.out.println("Check the visualizations folder.");
 
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
+    static String escapeXml(String value) {
+        return value.replace("&", "&amp;")
+                    .replace("<", "&lt;")
+                    .replace(">", "&gt;")
+                    .replace("\"", "&quot;")
+                    .replace("'", "&apos;");
+    }
+
     static void createBarChart(String title, String[] labels,
                                int[] values, String filename)
                                throws IOException {
-
-        int width = 700;
-        int height = 450;
 
         StringBuilder svg = new StringBuilder();
 
         svg.append("<svg xmlns='http://www.w3.org/2000/svg' width='700' height='450'>");
         svg.append("<rect width='100%' height='100%' fill='white'/>");
+
         svg.append("<text x='350' y='40' text-anchor='middle' font-size='22'>")
-           .append(title).append("</text>");
+           .append(escapeXml(title)).append("</text>");
 
         int max = 1;
+
         for (int value : values) {
             max = Math.max(max, value);
         }
@@ -109,7 +116,7 @@ public class EDAVisualization {
 
             svg.append("<text x='").append(x + 30)
                .append("' y='375' text-anchor='middle'>")
-               .append(labels[i]).append("</text>");
+               .append(escapeXml(labels[i])).append("</text>");
         }
 
         svg.append("</svg>");
@@ -126,6 +133,7 @@ public class EDAVisualization {
 
         svg.append("<svg xmlns='http://www.w3.org/2000/svg' width='700' height='450'>");
         svg.append("<rect width='100%' height='100%' fill='white'/>");
+
         svg.append("<text x='350' y='35' text-anchor='middle' font-size='22'>Annual Income vs Spending Score</text>");
 
         svg.append("<line x1='70' y1='380' x2='650' y2='380' stroke='black'/>");
